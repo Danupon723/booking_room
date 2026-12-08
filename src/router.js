@@ -19,7 +19,7 @@ export const menuItems = () =>
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    
+    {path:'/', component:page('loginpage') , meta:{public:true}},
   ]
 
 })
