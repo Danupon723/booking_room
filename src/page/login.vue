@@ -5,26 +5,22 @@
         <v-text-field v-model="form.email" type="email" label="อีเมล" />
         <v-text-field v-model="form.password" type="password" label="รหัสผ่าน" />
         <v-btn type="submit" color="primary" block :loading="busy">เข้าสู่ระบบ</v-btn>
+        <p class="text-center mt-4">ยังไม่มีบัญชี? <router-link to="/register">สมัครสมาชิก</router-link></p>
       </v-form>
     </v-card>
   </v-container>
 </template>
 
 <script setup>
-import { reactive } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import axios from 'axios'
-import { busy, send, saveSession } from '../api'
+import { saveSession, send, busy } from '../api'
 
 const router = useRouter()
-const form = reactive({ email: '', password: '' })
+const form = ref({})
 
 async function login() {
-  const ok = await send(async () => {
-    // TODO: ปรับ URL ให้ตรงกับ backend จริง
-    const { data } = await axios.post('/api/login', form)
-    saveSession(data)
-  }, 'เข้าสู่ระบบสำเร็จ')
-  if (ok) router.push('/app')
+  if (await send(async () => saveSession(await axios.post('/api/auth/login', form.value)))) router.push('/app')
 }
 </script>
